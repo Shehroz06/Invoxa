@@ -1,0 +1,26 @@
+# build output and run results
+build/
+out/
+*.class
+
+# local secrets (copy .env.example to .env)
+.env
+
+# runtime data folders for `serve`
+data/
+
+# the portable JDK is downloaded locally, not committed
+tools/
+
+# dashboard (npm install / npm run build recreate these)
+dashboard/node_modules/
+dashboard/dist/
+*.tsbuildinfo
+
+# editors / OS
+.idea/
+.vscode/
+*.iml
+Thumbs.db
+.DS_Store
+~$*
