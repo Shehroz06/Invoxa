@@ -1,0 +1,92 @@
+// Invoice policy: what to extract from a supplier invoice and which checks it must pass.
+// Read by docagent.dsl.PolicyParser (grammar: grammar/DocPolicy.g4).
+
+policy invoice_standard for INVOICE {
+    budget 12;          // credits one invoice may spend on extraction tools
+    threshold 0.8;      // a field counts as found once a verified tool reaches 80% confidence
+
+    field invoice_no   : id    label "Invoice No", "Invoice Number", "Invoice #"
+                               pattern "INV-\d{4,}"                         using regex, keyword;
+    field vendor       : text  label "Vendor", "Supplier", "From"            using keyword, layout;
+    field invoice_date : date  label "Invoice Date", "Date of Issue"         using keyword, layout;
+    field due_date     : date  label "Due Date", "Payment Due"               using keyword, layout;
+    field subtotal     : money label "Subtotal", "Sub Total"                 using layout, keyword;
+    field tax          : money label "Tax", "GST", "Sales Tax"               using layout, keyword;
+    field total        : money label "Total", "Total Due", "Amount Due"      using keyword, layout;
+
+    // ---- completeness -------------------------------------------------------
+    rule "R01 invoice number present"
+        when missing(invoice_no)
+        then escalate "Invoice number not found";
+
+    rule "R02 invoice number format"
+        when present(invoice_no) and not matches(invoice_no, "INV-\d{4,}")
+        then flag "Invoice number does not follow the INV-#### format";
+
+    // ---- adaptive extraction: money must be read with high confidence ---------
+    rule "R03 total confidence"
+        when confidence(total) < 0.9
+        then retry total with layout;
+
+    rule "R04 total present"
+        when missing(total)
+        then escalate "Total amount not found";
+
+    // ---- arithmetic and value checks ------------------------------------------
+    rule "R05 totals reconcile"
+        when abs(subtotal + tax - total) > 0.01
+        then escalate "Subtotal + tax does not equal the total";
+
+    rule "R06 high value"
+        when total > 500000
+        then escalate "High-value invoice needs manager approval";
+
+    rule "R07 positive total"
+        when total <= 0
+        then reject "Total must be positive (credit notes go through a separate process)";
+
+    // ---- date checks -----------------------------------------------------------
+    rule "R08 due after issue"
+        when due_date < invoice_date
+        then escalate "Due date is before the invoice date";
+
+    rule "R09 payment terms"
+        when days_between(invoice_date, due_date) > 90
+        then flag "Payment terms longer than 90 days";
+
+    // ---- plausibility ------------------------------------------------------------
+    rule "R10 tax rate"
+        when subtotal > 0 and tax > subtotal * 0.25
+        then flag "Tax is more than 25% of the subtotal";
+
+    rule "R11 vendor present"
+        when missing(vendor)
+        then escalate "Vendor not identified";
+
+    rule "R12 test vendor"
+        when contains(vendor, "test") or contains(vendor, "sample")
+        then flag "Vendor name looks like test data";
+
+    // ---- derived data, cost control and the final decision ----------------------
+    rule "R13 payment terms in days"
+        when present(invoice_date) and present(due_date)
+        then set payment_terms_days = days_between(invoice_date, due_date);
+
+    rule "R14 cost watch"
+        when cost() > budget() * 0.75
+        then log "Extraction used more than 75% of this invoice's budget";
+
+    // ---- financial anomalies (Phase 4, see docs/anomalies.md) -------------------
+    // Detected in Java before these rules run; MEDIUM+ anomalies block auto-approval.
+    rule "R16 anomaly review"
+        when anomalies() > 0
+        then escalate "Financial anomaly detected (see out/anomalies.json); do not pay before review";
+
+    rule "R17 critical anomaly"
+        when anomaly_severity() >= 4
+        then flag "Critical anomaly: possible duplicate payment";
+
+    rule "R15 auto approve"
+        when escalations() == 0 and flags() == 0 and total > 0
+        then accept "All invoice checks passed";
+}

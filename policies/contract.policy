@@ -1,0 +1,65 @@
+// Contract policy: key terms to extract from a contract and the review checks.
+
+policy contract_review for CONTRACT {
+    budget 14;
+    threshold 0.8;
+
+    field contract_id    : id     label "Contract ID", "Agreement No"
+                                  pattern "CTR-\d{4,}"                                     using regex, keyword;
+    field party_a        : text   label "Party A", "Client", "Lessor", "Disclosing Party"     using keyword;
+    field party_b        : text   label "Party B", "Provider", "Lessee", "Receiving Party"    using keyword;
+    field start_date     : date   label "Effective Date", "Start Date", "Commencement Date"   using keyword, layout;
+    field end_date       : date   label "End Date", "Expiry Date", "Termination Date"         using keyword, layout;
+    field contract_value : money  label "Contract Value", "Total Fee", "Annual Rent"          using layout, keyword;
+    field governing_law  : text   label "Governing Law"                                       using keyword;
+    field notice_days    : number label "Notice Period"                                       using keyword;
+    field signed_on      : date   label "Signed On", "Signature Date", "Executed On"          using keyword;
+
+    rule "C01 both parties named"
+        when missing(party_a) or missing(party_b)
+        then escalate "Both contracting parties must be identified";
+
+    rule "C02 end after start"
+        when end_date <= start_date
+        then escalate "Contract ends on or before the day it starts";
+
+    rule "C03 long term"
+        when days_between(start_date, end_date) > 1095
+        then flag "Term is longer than three years";
+
+    rule "C04 value confidence"
+        when confidence(contract_value) < 0.9
+        then retry contract_value with layout;
+
+    rule "C05 legal sign-off"
+        when contract_value > 1000000
+        then escalate "Value above 1,000,000 needs legal sign-off";
+
+    rule "C06 governing law"
+        when missing(governing_law)
+        then flag "No governing law clause found";
+
+    rule "C07 signed"
+        when missing(signed_on)
+        then escalate "Contract is not signed";
+
+    rule "C08 signed before start"
+        when signed_on > start_date
+        then flag "Signed after the effective date";
+
+    rule "C09 notice period"
+        when notice_days < 30
+        then flag "Notice period shorter than 30 days";
+
+    rule "C10 contract id format"
+        when present(contract_id) and not matches(contract_id, "CTR-\d{4,}")
+        then flag "Contract ID does not follow the CTR-#### format";
+
+    rule "C11 term length"
+        when present(start_date) and present(end_date)
+        then set term_days = days_between(start_date, end_date);
+
+    rule "C12 auto approve"
+        when escalations() == 0
+        then accept "Contract terms within policy";
+}

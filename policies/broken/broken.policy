@@ -1,0 +1,31 @@
+// A policy with deliberate mistakes, to show that the parser reports every problem
+// and still keeps everything that is valid. Try:  .\dev.ps1 check policies\broken\broken.policy
+
+policy demo_errors for RECEIPT {
+    budget 5;
+    threshold 1.5;                                        // error: threshold must be 0..1
+
+    field receipt_no : id    label "Receipt No" using regex, keyword;
+    field amount     : money label "Amount"     using layout, ocr;     // error: unknown tool 'ocr'
+    field paid_on    : date  label "Paid On"    using keyword
+
+    rule "B01 ok rule"
+        when missing(amount)
+        then escalate "Amount not found";
+
+    rule "B02 missing operand"
+        when amount >                                     // syntax error: nothing after '>'
+        then flag "broken";
+
+    rule "B03 unknown field"
+        when total > 100                                  // semantic error: 'total' is not declared
+        then flag "too big";
+
+    rule "B04 unknown function"
+        when sqrt(amount) > 3                             // semantic error: no function sqrt()
+        then flag "odd";
+
+    rule "B05 still fine after the errors"
+        when amount > 1000
+        then flag "Large receipt", log "checked by B05";
+}
