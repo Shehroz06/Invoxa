@@ -1,0 +1,14 @@
+GLOBEX CORPORATION
+Invoice
+
+Invoice Number: INV-1002
+Date of Issue: 2026-11-05
+Due Date: 2026-12-05
+Supplier: Globex Corporation
+Bill To: Northwind Traders
+
+Consulting services, October 2026             5,000.00
+
+Subtotal ........................... 5,000.00
+Tax ................................   850.00
+Total .............................. 5,950.00

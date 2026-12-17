@@ -1,0 +1,20 @@
+ACME SUPPLIES LTD.
+14 Industrial Estate, Lahore
+
+TAX INVOICE
+
+Invoice No: INV-1001
+Invoice Date: 2026-11-02
+Due Date: 2026-12-02
+Vendor: Acme Supplies Ltd.
+Bill To: Northwind Traders, Islamabad
+
+Description                         Qty      Amount
+Industrial gloves (box)              20    1,000.00
+Safety goggles                       10      250.00
+
+Subtotal ........................... 1,250.00
+Tax ................................   212.50
+Total .............................. 1,462.50
+
+Payment due within 30 days. Thank you for your business.

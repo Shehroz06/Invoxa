@@ -1,0 +1,18 @@
+FABRIKAM INC.
+
+TAX INVOICE
+
+Invoice No: INV-5003
+Invoice Date: 2026-12-06
+Due Date: 2027-01-05
+Vendor: Fabrikam Inc.
+Bill To: Northwind Retail, Islamabad
+
+Description                         Qty      Amount
+Office supplies (assorted)           10    3,000.00
+
+Subtotal ........................... 3,000.00
+Tax ................................   510.00
+Total .............................. 3,910.00
+
+Payment due within 30 days.

@@ -1,0 +1,14 @@
+INITECH PAKISTAN (PVT) LTD.
+Sales Tax Invoice
+
+Invoice No: INV-1003
+Invoice Date: 02/11/2026
+Due Date: 02/12/2026
+Vendor: Initech Pakistan (Pvt) Ltd.
+Bill To: Northwind Traders, Karachi
+
+Printer toner cartridges x 12
+
+Subtotal ........................... Rs. 18,000.00
+Sales Tax .......................... Rs. 3,060.00
+Total .............................. Rs. 21,060.00

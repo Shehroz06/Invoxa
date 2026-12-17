@@ -1,0 +1,14 @@
+HOOLI INC.
+CREDIT NOTE / INVOICE ADJUSTMENT
+
+Invoice No: INV-1007
+Invoice Date: 2026-11-12
+Due Date: 2026-12-12
+Vendor: Hooli Inc.
+Bill To: Northwind Traders
+
+Refund for returned licences
+
+Subtotal ........................... -500.00
+Tax ................................ 0.00
+Total .............................. -500.00

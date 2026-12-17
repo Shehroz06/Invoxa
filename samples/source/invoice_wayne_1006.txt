@@ -1,0 +1,13 @@
+WAYNE TEST SUPPLIES
+INVOICE
+
+Invoice Date: 2026-11-10
+Due Date: 2027-03-10
+Vendor: Wayne Test Supplies
+Bill To: Northwind Traders
+
+Bulk cable order. Subtotal 800.00 plus tax 136.00.
+
+Subtotal ........................... 800.00
+Tax ................................ 136.00
+Total Due: 936.00

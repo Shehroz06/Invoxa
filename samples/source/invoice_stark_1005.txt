@@ -1,0 +1,14 @@
+STARK INDUSTRIES
+INVOICE
+
+Invoice No: ST/2026/77
+Invoice Date: 2026-11-01
+Due Date: 2026-10-01
+Vendor: Stark Industries
+Bill To: Northwind Traders
+
+Repulsor maintenance kit
+
+Subtotal ........................... 2,000.00
+Tax ................................   340.00
+Total .............................. 2,340.00

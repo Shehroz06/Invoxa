@@ -1,0 +1,15 @@
+MASTER SERVICES AGREEMENT
+
+Contract ID: CTR-2001
+Client: Northwind Traders (Pvt) Ltd.
+Provider: Contoso Cloud Services
+Effective Date: 2026-01-01
+End Date: 2027-12-31
+Signed On: 2025-12-20
+
+1. Services. Contoso shall deliver managed hosting services to Northwind.
+2. Fees.
+   Total Fee ......................... 240,000.00
+3. Either party may end this agreement early.
+   Notice Period: 60 days written notice.
+4. Governing Law: Laws of Pakistan.

@@ -1,0 +1,18 @@
+ADVENTURE WORKS
+
+TAX INVOICE
+
+Invoice No: INV-5005
+Invoice Date: 2026-12-10
+Due Date: 2027-01-09
+Vendor: Adventure Works
+Bill To: Northwind Retail, Islamabad
+
+Description                         Qty      Amount
+Office supplies (assorted)           10    800.00
+
+Subtotal ........................... 800.00
+Tax ................................   136.00
+Total .............................. 936.00
+
+Payment due within 30 days.

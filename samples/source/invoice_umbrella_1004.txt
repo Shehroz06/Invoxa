@@ -1,0 +1,14 @@
+UMBRELLA MEDICAL SUPPLIES
+INVOICE
+
+Invoice No: INV-1004
+Invoice Date: 5 November 2026
+Due Date: 5 December 2026
+Vendor: Umbrella Medical Supplies
+Bill To: Northwind Hospital Wing
+
+Diagnostic imaging unit (1)
+
+Subtotal ........................... 641,025.64
+Tax ................................ 108,974.36
+Total .............................. 750,000.00

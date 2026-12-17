@@ -1,0 +1,18 @@
+CONTOSO LTD.
+
+TAX INVOICE
+
+Invoice No: INV-5001
+Invoice Date: 2026-12-03
+Due Date: 2027-01-02
+Vendor: Contoso Ltd.
+Bill To: Northwind Retail, Islamabad
+
+Description                         Qty      Amount
+Office supplies (assorted)           10    2,400.00
+
+Subtotal ........................... 2,400.00
+Tax ................................   408.00
+Total .............................. 2,808.00
+
+Payment due within 30 days.
