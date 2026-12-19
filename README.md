@@ -1,4 +1,4 @@
-# Invoxa — Agentic Document Intelligence Platform
+# Invoxa — Agentic Document Extraction Platform
 
 Invoxa is an agentic document extraction, policy validation, and anomaly detection platform for invoices and contracts. It combines deterministic PDF/OCR extraction, a custom ANTLR4 policy DSL, concurrent worker agents, Gemini AI fallback with evidence verification, financial anomaly detection, PostgreSQL persistence, and a React dashboard.
 
